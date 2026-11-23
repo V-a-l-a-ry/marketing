@@ -1,48 +1,89 @@
 <x-frontend-layout>
 
-    <div class="hero bg-cover h-screen md:h-[650px] bg-center text-white text-center py-36 flex flex-col justify-center"
-        style="background-image: url('{{ $backgroundImage }}');">
-        <div class="w-5/6 mx-auto">
-            <h1 class="animate-move md:text-8xl md:w-5/6 mx-auto sm:text-4xl text-2xl font-bold text-left md:px-6">
-                Welcome to Marketing Office,
-            </h1>
-            <p class="font-bold md:w-5/6 mx-auto md:text-4xl text-lg underline text-left mt-4 md:px-6">
-                Dedan KImathi University of Technology.
-            </p>
-        </div>
-
-    </div>
-
-    <!-- CTA section -->
-    <div class="py-16 bg-green-800 text-white text-center bg-center bg-auto">
-
-        <h2 class="text-6xl font-bold py-12">"Join the Circle of Visionaries — Where You Truly Belong."</h2>
-        <p class="font-semibold text-xl pb-10">
-            Join our community that is focused on the future of technology - today,
-            tomorrow, and forever
+  <div class="hero bg-cover min-h-screen bg-center text-white text-center py-36 flex flex-col justify-center"
+    style="background-image: linear-gradient(to right, rgba(6, 40, 20, 0.85) 0%, rgba(6, 40, 20, 0.6) 55%, rgba(6, 40, 20, 0.15) 100%), url('{{ asset('Images/hero.jpg') }}');">
+    <div class="w-5/6 mx-auto">
+        <h1 class="drop-shadow-lg animate-move md:text-8xl lg:text-9xl md:w-full mx-auto sm:text-5xl text-4xl font-extrabold text-left md:px-6 leading-tight"
+            style="font-family: 'Poppins', sans-serif; font-weight: 800;">
+            Shaping the DeKUT Story
+        </h1>
+        <p class="drop-shadow-lg w-full md:text-2xl text-lg text-left mt-10 md:mt-16 md:px-6 tracking-wide"
+            style="font-family: 'Poppins', sans-serif; font-weight: 500;">
+            Marketing Department, Dedan Kimathi University of Technology
         </p>
-        <div class="py-4 flex gap-8 md:flex-row flex-col items-center justify-center">
-            <p
-                class="border rounded-xl font-bold border-white hover:bg-white hover:text-green-800 transition-all px-3 md:px-10 py-3 text-xl mr-2">
-                <a href="mailto:marketing@dkut.ac.ke?subject=Contact Us&body=Please write your message here."
-                    class="flex items-center">
-                    Contact Us <i class="fa-solid fa-angle-right"></i>
-                </a>
-            </p>
+    </div>
+</div>
+<div x-data="scrollReveal"
+    class="relative overflow-hidden py-20 md:py-28 bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white text-center">
 
-            <p
-                class="border rounded-xl font-bold hover:bg-white hover:text-green-800 transition-all border-white px-3 md:px-10 py-3 text-xl mr-2">
-                <a href="/infohub">Infohub <i class="fa-solid fa-angle-right"></i></a>
-            </p>
-            <p
-                class="border rounded-xl font-bold hover:bg-white hover:text-green-800 transition-all border-white px-3 md:px-10 py-3 text-xl mr-2">
-                <a href="/newsletters">Newsletters <i class="fa-solid fa-angle-right"></i></a>
+    <!-- Decorative circles -->
+    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
+    <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-amber-300/10 blur-3xl"></div>
+
+    <div class="relative z-10 w-5/6 md:w-4/6 mx-auto">
+
+        <div class="transition-all duration-700 ease-out"
+            :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'">
+            <span class="inline-block mb-6 px-4 py-1 rounded-full border border-white/30 bg-white/10 text-sm tracking-widest uppercase font-semibold"
+                style="font-family: 'Poppins', sans-serif;">
+                Our Community
+            </span>
+        </div>
+
+        <div class="transition-all duration-700 ease-out"
+            style="transition-delay: 150ms;"
+            :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'">
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight drop-shadow-lg"
+                style="font-family: 'Poppins', sans-serif;">
+                Join the Circle of Visionaries,
+                <span class="text-amber-300">Where You Truly Belong.</span>
+            </h2>
+        </div>
+
+        <div class="transition-all duration-700 ease-out"
+            style="transition-delay: 300ms;"
+            :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'">
+            <p class="mt-6 text-lg md:text-xl text-green-50/90 max-w-2xl mx-auto"
+                style="font-family: 'Poppins', sans-serif;">
+                Join our community that is focused on the future of technology: today,
+                tomorrow, and forever.
             </p>
         </div>
+
+        <div class="transition-all duration-700 ease-out"
+            style="transition-delay: 450ms;"
+            :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'">
+            <div class="mt-12 flex gap-4 md:gap-6 md:flex-row flex-col items-center justify-center">
+
+                <!-- Main button -->
+                <a href="mailto:marketing@dkut.ac.ke?subject=Contact%20Us&body=Please%20write%20your%20message%20here."
+                    class="group flex items-center gap-3 rounded-full bg-white text-green-800 font-bold px-8 py-3 text-lg shadow-lg hover:bg-amber-300 hover:-translate-y-1 transition-all duration-300">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact Us
+                    <i class="fa-solid fa-angle-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+
+                <!-- Secondary buttons -->
+                <a href="/infohub"
+                    class="group flex items-center gap-3 rounded-full border-2 border-white/70 font-bold px-8 py-3 text-lg hover:bg-white hover:text-green-800 hover:-translate-y-1 transition-all duration-300">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Infohub
+                    <i class="fa-solid fa-angle-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+
+                <a href="/newsletters"
+                    class="group flex items-center gap-3 rounded-full border-2 border-white/70 font-bold px-8 py-3 text-lg hover:bg-white hover:text-green-800 hover:-translate-y-1 transition-all duration-300">
+                    <i class="fa-solid fa-newspaper"></i>
+                    Newsletters
+                    <i class="fa-solid fa-angle-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
     </div>
+</div>
 
     <!-- Mentorships section -->
-    <section class="md:w-3/4 mx-auto mt-10 rounded-xl bg-white md:p-6 p-3">
+    <section class="md:w-3/4 mx-auto mt-10  bg-white md:p-6 p-3">
         <div class="flex flex-col md:flex-row md:gap-8">
             <div class="mx-auto space-y-6 my-10 w-1/2">
                 <h2 class="text-green-800 font-bold text-4xl">
@@ -70,7 +111,7 @@
         <div class="mx-auto flex flex-col md:flex-row md:gap-8">
             <div class="w-1/2 flex flex-col lg:flex-row gap-4">
                 <div
-                    class="shadow-lg p-3 w-1/2 md:flex hidden rounded-xl lg:block md:flex-col bg-green-800 text-white text-center font-bold md:text-4xl md:items-center md:justify-center h-full">
+                    class="shadow-lg p-3 w-1/2  lg:block md:flex-col bg-green-800 text-white text-center font-bold md:text-4xl md:items-center md:justify-center h-full">
                     6th
                     <p class="text-white text-sm font-semibold py-4">
                         Among universities in Kenya based on a meta-ranking aggregation
@@ -78,7 +119,7 @@
                 </div>
 
                 <div
-                    class="shadow-lg w-1/2 p-3 md:flex hidden rounded-xl lg:block md:flex-col bg-yellow-400 text-white text-center md:text-4xl md:items-center md:justify-center h-full">
+                    class="shadow-lg w-1/2 p-3  lg:block md:flex-col bg-amber-300 text-white text-center md:text-4xl md:items-center md:justify-center h-full">
                     <p class="font-semibold">approx. 7,000 students​</p>
                     <p class="text-white text-sm py-4 font-semibold">
                         Dedan Kimathi University of Technology (DeKUT) stands out as a hub of academic excellence and
@@ -89,7 +130,7 @@
                 </div>
             </div>
 
-            <div class="shadow-lg rounded-xl mx-auto border border-red-600 p-4 space-y-4 w-1/2">
+            <div class="shadow-lg  mx-auto border border-red-600 p-4 space-y-4 w-1/2">
                 <h3 class="text-2xl font-bold text-green-800">
                     How much do you know about our Campus?
                 </h3>
@@ -102,7 +143,7 @@
 
                 <div class="flex md:flex-row flex-col gap-4 items-center justify-center">
                     {{-- <button
-                        class="px-3 py-6 rounded-xl bg-green-800 text-white font-bold hover:bg-yellow-400 hover:border hover:border-green-800 hover:text-green-800">
+                        class="px-3 py-6  bg-green-800 text-white font-bold hover:bg-yellow-400 hover:border hover:border-green-800 hover:text-green-800">
                         More About DeKUT <i class="fa-solid fa-angle-right"></i>
                     </button> --}}
                     {{-- <button class="px-3 py-6 bg-green-800 text-white font-bold hover:bg-white hover:text-green-800">
@@ -113,20 +154,19 @@
         </div>
 
         <div class="mx-auto shadow-lg flex flex-col space-y-4 md:flex-row md:gap-8 mt-10">
-            <div
-                class="mx-auto rounded-xl w-1/2 p-8 h-80 text-white flex items-center justify-center flex-col bg-yellow-400">
-                <h3 class="text-3xl text-center font-bold p-4">CAMPUS VISITS</h3>
+    <div
+        class="mx-auto w-1/2 p-8 h-80 text-green-900 flex items-center justify-center flex-col bg-amber-300 shadow-lg">
+        <h3 class="text-3xl text-center font-bold p-4">CAMPUS VISITS</h3>
 
-                <p class="px-4 text-justify mb-4">
-                    High school students visit our campus for a guided tour. They
-                    explore labs, interact with lecturers, and learn about our courses.
-                    These visits are led by our Marketing Champions, and we ensure that
-                    students gain valuable insights into university life and academic
-                    opportunities.
-                </p>
-            </div>
-
-            <div class="mx-auto rounded-xl shadow-lg w-1/2 bg-green-400 flex flex-col items center justify-center">
+        <p class="px-4 text-justify mb-4">
+            High school students visit our campus for a guided tour. They
+            explore labs, interact with lecturers, and learn about our courses.
+            These visits are led by our Marketing Champions, and we ensure that
+            students gain valuable insights into university life and academic
+            opportunities.
+        </p>
+    </div>
+            <div class="mx-auto  shadow-lg w-1/2 bg-green-400 flex flex-col items center justify-center">
                 <h3 class="text-3xl font-bold text-center p-4">SCHOOL OUTREACHS</h3>
                 <p class="px-4 text-justify">
                     Our Marketing Champions visit high schools to motivate students,
@@ -163,10 +203,13 @@
     </p> --}}
     </section>
 
-    <section class="shadow-lg md:w-3/4 mx-auto mt-12 mb-16 rounded-xl bg-white">
-        <div class="text-center py-8 space-y-6 text-green-600">
+  <section class="shadow-lg md:w-3/4 mx-auto mt-12 mb-16 rounded-xl bg-white">
+    <div class="py-8 px-6 md:px-12 flex flex-col md:flex-row items-center gap-8 text-green-600">
+
+        <!-- Text -->
+        <div class="md:w-1/2 text-center md:text-left space-y-6">
             <h3 class="text-3xl font-bold">Experience DeKUT Marketing</h3>
-            <p class="w-3/4 mx-auto">
+            <p>
                 The marketing team at DeKUT is a dynamic group of professionals
                 dedicated to showcasing the university's excellence, innovation, and
                 community impact. With a strategic focus on creativity, research-based
@@ -175,69 +218,98 @@
             </p>
         </div>
 
-        <div class="border rounded-xl border-green-800 w-10/12 mx-auto bg-white text-green-800 mt-20">
-            <h3
-                class="-mt-6 mb-10 w-1/3 rounded-xl mx-auto text-white bg-green-800 px-8 py-4 md:text-2xl font-bold text-center">
-                OUR CHAMPIONS
-            </h3>
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-green-600 text-2xl font-bold mb-6">
-                    About the Marketing Student Volunteer Program
-                </h2>
-                <p class="mb-4">
-                    In collaboration with the Dedan Kimathi University of Technology's
-                    Marketing Department, the Marketing Students Association has
-                    established a volunteer program that has significantly boosted
-                    participation and skill development within the club.
-                </p>
-                <p class="mb-4">
-                    For the period December 2023 - October 2024, the initiative
-                    successfully engaged 50 volunteers, providing them with valuable
-                    practical experience in marketing. This program not only equipped
-                    participants with essential marketing skills but also attracted
-                    students from various disciplines, fostering a diverse and inclusive
-                    learning environment.
-                </p>
-                <p>
-                    In our efforts to foster a culture of mentorship and professional
-                    development, the Marketing Students Association of DeKUT has
-                    implemented a range of strategic measures and activities aimed at
-                    increasing participation in our mentorship club. Recognizing the
-                    importance of nurturing young marketers, we have actively sought to
-                    create an engaging, value-driven environment that attracts and
-                    retains members.
+        <!-- Image -->
+        <div class="md:w-1/2 w-full">
+            <img src="{{ asset('Images/champion.jpg') }}"
+                alt="DeKUT marketing champions"
+                class="w-full h-64 md:h-80 object-cover shadow-lg">
+        </div>
+    </div>
+
+    <div class="border rounded-xl border-green-800 w-10/12 mx-auto bg-white text-green-800 mt-20">
+    <h3
+        class="-mt-6 mb-10 w-1/3 rounded-xl mx-auto text-white bg-green-800 px-8 py-4 md:text-2xl font-bold text-center">
+        OUR CHAMPIONS
+    </h3>
+
+    <div class="max-w-4xl mx-auto text-center overflow-hidden px-4">
+        <h2 class="text-green-600 text-2xl font-bold mb-6">
+            About the Marketing Student Volunteer Program
+        </h2>
+
+        <!-- 1: from the left -->
+        <div x-data="scrollSlide('left')" class="mb-4">
+            <p :style="slideStyle()">
+                In collaboration with the Dedan Kimathi University of Technology's
+                Marketing Department, the Marketing Students Association has
+                established a volunteer program that has significantly boosted
+                participation and skill development within the club.
+            </p>
+        </div>
+
+        <!-- 2: from the right -->
+        <div x-data="scrollSlide('right')" class="mb-4">
+            <p :style="slideStyle()">
+                For the period December 2023 - October 2024, the initiative
+                successfully engaged 50 volunteers, providing them with valuable
+                practical experience in marketing. This program not only equipped
+                participants with essential marketing skills but also attracted
+                students from various disciplines, fostering a diverse and inclusive
+                learning environment.
+            </p>
+        </div>
+
+        <!-- 3: from the left -->
+        <div x-data="scrollSlide('left')">
+            <p :style="slideStyle()">
+                In our efforts to foster a culture of mentorship and professional
+                development, the Marketing Students Association of DeKUT has
+                implemented a range of strategic measures and activities aimed at
+                increasing participation in our mentorship club. Recognizing the
+                importance of nurturing young marketers, we have actively sought to
+                create an engaging, value-driven environment that attracts and
+                retains members.
+            </p>
+        </div>
+    </div>
+
+    <!-- Club Info Section -->
+    <section class="shadow-lg py-10 px-6 text-center bg-white">
+        <div class="max-w-4xl mx-auto overflow-hidden px-4">
+            <h2 class="text-green-600 text-2xl font-bold mb-6">
+                About the Marketing Students Association
+            </h2>
+
+            <!-- 4: from the right -->
+            <div x-data="scrollSlide('right')" class="mb-4">
+                <p :style="slideStyle()">
+                    The Marketing Students Association of Dedan Kimathi University of
+                    Technology is a dynamic and award-winning club that serves as a
+                    hub for students passionate about marketing and those keen on
+                    expanding their knowledge in the field.
                 </p>
             </div>
 
-            <!-- Club Info Section -->
-            <section class="shadow-lg py-10 px-6 text-center bg-white">
-                <div class="max-w-4xl mx-auto">
-                    <h2 class="text-green-600 text-2xl font-bold mb-6">
-                        About the Marketing Students Association
-                    </h2>
-                    <p class="mb-4">
-                        The Marketing Students Association of Dedan Kimathi University of
-                        Technology is a dynamic and award-winning club that serves as a
-                        hub for students passionate about marketing and those keen on
-                        expanding their knowledge in the field.
-                    </p>
-                    <p>
-                        Officially registered under the Marketing Society of Kenya, the
-                        association fosters a community of like-minded individuals and
-                        offers a range of strategic measures and activities aimed at
-                        increasing participation and professional development in its
-                        mentorship programs.
-                    </p>
-                </div>
-                <div class="-mb-16">
-                    <button
-                        class="mt-10 text-xl rounded-xl bg-green-800 text-white font-bold px-6 py-3 hover:text-green-800 hover:bg-green-400 transition-all">
-                        Join Us to Find Your Future Experiences!
-                    </button>
-                </div>
-            </section>
+            <!-- 5: from the left -->
+            <div x-data="scrollSlide('left')">
+                <p :style="slideStyle()">
+                    Officially registered under the Marketing Society of Kenya, the
+                    association fosters a community of like-minded individuals and
+                    offers a range of strategic measures and activities aimed at
+                    increasing participation and professional development in its
+                    mentorship programs.
+                </p>
+            </div>
+        </div>
+        <div class="-mb-16">
+            <button
+                class="mt-10 text-xl rounded-xl bg-green-800 text-white font-bold px-6 py-3 hover:text-green-800 hover:bg-green-400 transition-all">
+                Join Us to Find Your Future Experiences!
+            </button>
         </div>
     </section>
+</div>
+</section>
 
 
 
