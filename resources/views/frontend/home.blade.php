@@ -4,7 +4,6 @@
     <div x-ref="sticky" class="hpage__sticky">
         <div x-ref="track" class="hpage__track">
 
-            {{-- ============ PANEL 1: Hero ============ --}}
             <div class="hpage__panel"><div class="hpage__inner">
 
                 <div class="hero-intro text-white text-center py-36 flex flex-col justify-center"
@@ -38,17 +37,54 @@
                 </div>
 
             </div></div>
-
-            {{-- ============ PANEL 2: Community call to action ============ --}}
             <div class="hpage__panel"><div class="hpage__inner">
 
                 <div class="grow flex flex-col justify-center relative overflow-hidden py-20 md:py-28 bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white text-center">
 
-                    <!-- Decorative circles -->
-                    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
-                    <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-amber-300/10 blur-3xl"></div>
+                    @php
+                        // Put your Images in public/Images/community/ and edit this list
+                        $csImages = [
+                            asset('Images/slide.jpg'),
+                            asset('Images/slide1.jpg'),
+                            asset('Images/slide3.JPG'),
+                             asset('Images/slide5.jpg'),
+                            asset('Images/slide6.JPG'),
+                             asset('Images/slide7.jpg'),
+                              asset('Images/slide8.JPG'),
+                              asset('Images/slide9.JPG'),
+                              asset('Images/slide10.jpg'),
+                        ];
 
-                    <div class="relative z-10 w-5/6 md:w-4/6 mx-auto">
+                        $csColumns = [
+                            ['dir' => 'up',   'imgs' => $csImages, 'extra' => false],
+                            ['dir' => 'down', 'imgs' => array_reverse($csImages), 'extra' => false],
+                            ['dir' => 'up',   'imgs' => array_merge(array_slice($csImages, 2), array_slice($csImages, 0, 2)), 'extra' => true],
+                        ];
+                    @endphp
+
+                    <!-- Scrolling image background -->
+                    <div class="cs-bg" aria-hidden="true">
+                        @foreach ($csColumns as $csCol)
+                            <div class="cs-col {{ $csCol['extra'] ? 'cs-col--extra' : '' }}">
+                                <div class="cs-track cs-track--{{ $csCol['dir'] }}">
+                                    @for ($csPass = 0; $csPass < 2; $csPass++)
+                                        @foreach ($csCol['imgs'] as $csImg)
+                                           <img src="{{ $csImg }}" alt="" loading="lazy" decoding="async">
+                                        @endforeach
+                                    @endfor
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <!-- Green overlay so text stays readable -->
+                    <div class="cs-overlay"></div>
+
+                    <!-- Decorative circles -->
+                    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/10 blur-2xl" style="z-index:2;"></div>
+                    <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-amber-300/10 blur-3xl" style="z-index:2;"></div>
+
+                    <div class="cs-content relative z-10 w-5/6 md:w-4/6 mx-auto">
 
                         <div>
                             <span class="inline-block mb-6 px-4 py-1 rounded-full border border-white/30 bg-white/10 text-sm tracking-widest uppercase font-semibold"
@@ -105,7 +141,6 @@
 
             </div></div>
 
-            {{-- ============ PANEL 3: Mentorships ============ --}}
             <div class="hpage__panel"><div class="hpage__inner">
 
                 <section class="md:w-3/4 w-full mx-auto bg-white md:p-6 p-3">
@@ -144,9 +179,9 @@
                             </div>
 
                             <div
-                                class="shadow-lg w-1/2 p-3  lg:block md:flex-col bg-amber-300 text-white text-center md:text-4xl md:items-center md:justify-center h-full">
+                                class="shadow-lg w-1/2 p-3  lg:block md:flex-col bg-amber-300 text-green-900 text-center md:text-4xl md:items-center md:justify-center h-full">
                                 <p class="font-semibold">approx. 7,000 students​</p>
-                                <p class="text-white text-sm py-4 font-semibold">
+                                <p class="text-green-900 text-sm py-4 font-semibold">
                                     Dedan Kimathi University of Technology (DeKUT) stands out as a hub of academic excellence and
                                     innovation in Kenya. Ranked 6th nationally and boasting an impressive global ranking of **#1124
                                     in Natural Sciences** (specifically in Earth and Environmental Science) according to the *Nature
@@ -191,7 +226,7 @@
                                 opportunities.
                             </p>
                         </div>
-                        <div class="mx-auto  shadow-lg w-1/2 bg-green-400 flex flex-col items center justify-center">
+                        <div class="mx-auto  shadow-lg w-1/2 bg-green-800 flex flex-col items  text-white center justify-center">
                             <h3 class="text-3xl font-bold text-center p-4">SCHOOL OUTREACHS</h3>
                             <p class="px-4 text-justify">
                                 Our Marketing Champions visit high schools to motivate students,
@@ -209,12 +244,12 @@
             {{-- ============ PANEL 4: Education for the Bold ============ --}}
             <div class="hpage__panel"><div class="hpage__inner">
 
-                <section class="shadow-lg grow w-full mx-auto py-20 bg-green-800 flex items-center justify-center flex-col">
-                    <h2 class="text-white text-4xl font-bold md:p-8 p-4 text-center">
+               <section class="shadow-lg grow w-full mx-auto py-20 bg-green-800 flex items-center justify-center flex-col overflow-hidden">
+                    <h2 class="reveal reveal-left text-white text-4xl font-bold md:p-8 p-4 text-center">
                         Education for the Bold and Drive. <br />
                         Innovate, Achieve, Excel
                     </h2>
-                    <p class="text-white text-center w-3/4 mx-auto p-4">
+                    <p class="reveal reveal-right text-white text-center w-3/4 mx-auto p-4" style="--reveal-delay: 200ms;">
                         At DeKUT, we believe that education is not just about gaining knowledge;
                         it’s about creating leaders, innovators, and change-makers who redefine
                         success. Our commitment to excellence empowers students with the skills,

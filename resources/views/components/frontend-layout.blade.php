@@ -25,13 +25,14 @@
 </head>
 
 <body class="text-gray-800 font-sans">
-    <header class="bg-green-800 text-white flex items-center justify-center">
+    <!--header class="bg-green-800 text-white flex items-center justify-center">
         <img src="https://admissions.dkut.ac.ke/images/logo.png" class="h-16 py-2 mr-3" />
-    </header>
+    </header-->
 
     <!-- Navigation Menu -->
-    <nav class="sticky top-0 z-20 md:py-12 text-green-800 bg-white">
+    <nav class="nav-hero sticky top-0 z-20 h-20 pt-5 text-green-800">
         <ul class="flex items-center justify-center gap-6">
+             <img src="{{ asset('Images/logo.png') }}" alt="DeKUT logo" class="h-6 mb-0">
             <li class="nav-item font-bold mr-2">
                 <a href="{{ url('/') }}">Home</a>
             </li>

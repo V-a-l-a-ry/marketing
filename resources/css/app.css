@@ -25,6 +25,43 @@
     }
 }
 
+.nav-hero {
+  
+    --nav-h: 7rem;
+    margin-bottom: calc(var(--nav-h) * -1);
+    background: none;
+}
+
+
+.nav-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+   
+    background-image: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.92) 28%,
+        rgba(255, 255, 255, 0.92) 72%,
+        rgba(255, 255, 255, 0) 100%);
+
+    /* fade the bottom to transparent: this removes the sharp edge */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+/* Small screens: links fill the width, so keep the bar mostly white */
+@media (max-width: 767px) {
+    .nav-hero::before {
+        background-image: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0.92) 50%,
+            rgba(255, 255, 255, 0.85) 100%);
+    }
+}
+
 .hero-intro {
     --hero-zoom: 7;
     --hero-delay: .3s;
@@ -152,4 +189,118 @@
 
 .hpage--on .hero-intro {
     min-height: calc(100svh - var(--hpage-top, 0px));
+}
+/* Smooth, GPU-friendly version. Replace the previous community-scroll.css with this. */
+
+.cs-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    gap: 1rem;
+    padding: 0 1rem;
+    opacity: 0.45;
+    pointer-events: none;
+    contain: layout paint;          /* isolates this layer so it doesn't trigger page-wide repaints */
+    transform: translateZ(0);       /* promotes the whole layer to the GPU */
+}
+
+.cs-col {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    contain: layout paint;
+}
+
+.cs-col--extra { display: none; }
+@media (min-width: 768px) {
+    .cs-col--extra { display: block; }
+}
+
+.cs-track {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+}
+
+/* No box-shadow: shadows on dozens of images are a major cause of scroll jank */
+.cs-track img {
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    height: 16rem;
+    margin-bottom: 1rem;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+@media (min-width: 768px) {
+    .cs-track img { height: 18rem; }
+}
+
+.cs-track--up   { animation: csScrollUp 60s linear infinite; }
+.cs-track--down { animation: csScrollDown 70s linear infinite; }
+
+/* translate3d keeps the animation on the compositor thread */
+@keyframes csScrollUp {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -50%, 0); }
+}
+@keyframes csScrollDown {
+    from { transform: translate3d(0, -50%, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+
+.cs-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(135deg,
+        rgba(20, 83, 45, 0.80),
+        rgba(22, 101, 52, 0.70),
+        rgba(21, 128, 61, 0.70));
+}
+
+.cs-content {
+    position: relative;
+    z-index: 10;
+}
+
+/* Pause when the section is off-screen (set by the small JS snippet) and on hover */
+.cs-bg.is-paused .cs-track,
+.hpage__panel:hover .cs-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-track--up, .cs-track--down { animation: none; }
+}
+
+.reveal {
+    opacity: 0;
+    transition:
+        opacity 0.9s ease-out,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-left  { transform: translate3d(-80px, 0, 0); }
+.reveal-right { transform: translate3d(80px, 0, 0); }
+.reveal-up    { transform: translate3d(0, 50px, 0); }
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Show everything immediately for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

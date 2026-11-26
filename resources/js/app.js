@@ -204,6 +204,45 @@ document.addEventListener('alpine:init', () => {
     }));
 });
 
+const csBgs = document.querySelectorAll('.cs-bg');
+const csObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => e.target.classList.toggle('is-paused', !e.isIntersecting));
+});
+csBgs.forEach(el => csObserver.observe(el));
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('.reveal');
+
+    // Old browsers: just show everything
+    if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    const groups = new Map();
+    items.forEach((el) => {
+        const group = el.closest('section') || el.parentElement;
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push(el);
+    });
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const els = groups.get(entry.target) || [];
+                els.forEach((el) =>
+                    el.classList.toggle('is-visible', entry.isIntersecting)
+                );
+            });
+        },
+        { threshold: 0.25 } // animate when 25% of the section is visible
+    );
+
+    groups.forEach((_, group) => observer.observe(group));
+});
+
+
 Alpine.start();
 
 
