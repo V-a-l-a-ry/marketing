@@ -306,9 +306,7 @@
 }
 
 
-/* =========================================================
-   VARIABLES
-   ========================================================= */
+/* colors */
 :root {
     --green-950: #052e16;
     --green-900: #14532d;
@@ -319,12 +317,7 @@
     --green-50:  #f0fdf4;
 }
 
-/* =========================================================
-   SLIDE-IN ANIMATION + HOVER ZOOM
-   "visible" is added by Alpine when the parent wrapper
-   scrolls into view. The zoom uses the separate "scale"
-   property so it doesn't fight with the slide-in transform.
-   ========================================================= */
+/* slide In animation */
 .from-left,
 .from-right {
     position: relative;
@@ -356,21 +349,19 @@
     transform: translateX(0);
 }
 
-/* slow zoom on hover, only after the card has slid in */
+/* slow zoom on hover */
 .from-left.visible:hover,
 .from-right.visible:hover {
     scale: 1.07;
     z-index: 5;
 }
 
-/* =========================================================
-   1. CLUB INFO
-   ========================================================= */
+/*club info */
 .club-info {
     position: relative;
     width: 100%;
     margin: 0;
-    padding-bottom: 200px;             /* room for the waves */
+    padding-bottom: 200px;           
     overflow: clip;
     background: linear-gradient(
         135deg,
@@ -412,7 +403,7 @@
     color: #fff;
     overflow: hidden;
 }
-.club-hero::before {                       /* soft glow */
+.club-hero::before {                     
     content: "";
     position: absolute;
     width: 520px;
@@ -423,7 +414,7 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(134, 239, 172, 0.28), transparent 70%);
 }
-.club-hero::after {                        /* dot pattern */
+.club-hero::after {                       
     content: "";
     position: absolute;
     inset: 0;
@@ -533,9 +524,7 @@
     color: var(--green-100);
 }
 
-/* =========================================================
-   WAVE TRANSITION (green rolls into the pale section)
-   ========================================================= */
+/* Waves at the bottom of the club-info section */
 .club-waves {
     position: absolute;
     left: 0;
@@ -550,26 +539,23 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 200%;                       /* twice the page width, so the drift never shows a gap */
+    width: 200%;                      
     height: 100%;
 }
 .wave { animation: waveDrift linear infinite; }
 .wave-1 { fill: rgba(134, 239, 172, 0.28); animation-duration: 32s; }
 .wave-2 { fill: rgba(220, 252, 231, 0.55); animation-duration: 22s; animation-direction: reverse; }
-.wave-3 { fill: #f0fdf4;                   animation-duration: 16s; }   /* same as .people */
-
+.wave-3 { fill: #f0fdf4;                   animation-duration: 16s; }   
 @keyframes waveDrift {
     from { transform: translateX(0); }
     to   { transform: translateX(-1440px); }
 }
 
-/* =========================================================
-   2. PATRON + EXECUTIVE (side by side)
-   ========================================================= */
+/*leadership team section*/
 .people {
     padding: 40px 28px 100px;
     overflow-x: clip;
-    background: var(--green-50);       /* same color the last wave ends in */
+    background: var(--green-50);      
 }
 
 .section-heading {
@@ -666,10 +652,6 @@
     line-height: 1.8;
     color: #4b5563;
 }
-
-/* =========================================================
-   3. RESPONSIVE
-   ========================================================= */
 @media (max-width: 1000px) {
     .people-grid,
     .club-cards { grid-template-columns: 1fr; }
@@ -685,9 +667,7 @@
     .club-info  { padding-bottom: 130px; }
 }
 
-/* =========================================================
-   4. REDUCED MOTION
-   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
     .club-info,
     .club-info::before,

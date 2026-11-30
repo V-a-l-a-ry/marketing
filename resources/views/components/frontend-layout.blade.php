@@ -141,8 +141,9 @@
             <div class="space-x-4">
                 <a href="#" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-facebook"></i></a>
                 <a href="#" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-linkedin"></i></a>
+               <a href="https://www.instagram.com/students.of.marketing.dekut" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-instagram"></i></a>
+               <a href="https://www.linkedin.com/in/marketing-students-association-of-dekut-91102023a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-linkedin"></i></a>
+               <a href="https://www.tiktok.com/@studentsofmarketingdekut" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-white hover:text-gray-300 text-xl"><i class="fab fa-tiktok"></i></a>
             </div>
         </div>
     </footer>
