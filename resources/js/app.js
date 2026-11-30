@@ -3,7 +3,9 @@ import "./bootstrap";
 import Alpine from "alpinejs";
 window.Alpine = Alpine;
 
+import intersect from '@alpinejs/intersect';
 
+Alpine.plugin(intersect);
 
 window.Alpine = Alpine;
 

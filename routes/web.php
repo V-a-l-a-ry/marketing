@@ -16,6 +16,7 @@ use App\Http\Controllers\admin\GalleryController;
 use App\Http\Controllers\frontend\ArticleController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\frontend\InfohubController;
+use App\Http\Controllers\AboutController;
 
 
 // ------------------------------
@@ -105,6 +106,8 @@ Route::get('newsletters/{newsletter}/download', [ArticleController::class, 'down
 // Frontend Home Route
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// About Page Route
+Route::get('/about-us', [AboutController::class, 'index'])->name('about');
 
 // ------------------------------
 // Fallback Route

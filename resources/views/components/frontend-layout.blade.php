@@ -36,6 +36,9 @@
             <li class="nav-item font-bold mr-2">
                 <a href="{{ url('/') }}">Home</a>
             </li>
+            <li class="nav-item font-bold mr-2 text-green-800">
+                <a href="{{ route('about') }}">About Us</a>
+            </li>
 
             <!-- Academics Dropdown -->
             <li class="relative" x-data="{ open: false }">
