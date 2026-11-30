@@ -6,7 +6,7 @@
         <div class="club-hero">
             <span class="club-badge">Founded in 2022</span>
             <h1>About Our Club</h1>
-            <p class="club-tagline">Your club tagline goes here</p>
+            <p class="club-tagline">Preparing Future Marketers</p>
         </div>
 
         <div class="club-intro">
@@ -23,12 +23,12 @@
 
             <div class="club-card from-left" :class="{ 'visible': shown }">
                 <h3>Our Mission</h3>
-                <p>Write your mission statement here.</p>
+                <p>To unite and prepare student marketers at DeKUT and beyond through practical learning, industry networking and leadership opportunities, grounded in integrity and professionalism.</p>
             </div>
 
             <div class="club-card from-right" :class="{ 'visible': shown }">
                 <h3>Our Vision</h3>
-                <p>Write your vision statement here.</p>
+                <p>To be the leading student marketing community at DeKUT and beyond, giving members the skills, networks and opportunities to turn their ideas into careers and ventures.</p>
             </div>
 
         </div>
@@ -59,7 +59,7 @@
                     <img src="{{ asset('Images/doc.jpg') }}" alt="Patron name">
                 </div>
                 <div class="profile-info">
-                    <span class="profile-role">Club Patron</span>
+                    <span class="profile-role">Head of Marketing Strategy Implementation</span>
                     <h3>Dr. Lydia Mwai</h3>
                     <p>A short bio about the patron goes here.</p>
                 </div>
