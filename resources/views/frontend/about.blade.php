@@ -145,21 +145,20 @@
                 <p> Bachelor of Commerce </p>
             </div>
         </article>
-
-        <article class="profile-card from-right" :class="{ 'visible': shown }">
-            <div class="profile-photo">
-                <img src="{{ asset('Images/Irene Wothaya.jpeg') }}" alt="Irene Wothaya">
-            </div>
-            <div class="profile-info">
-                <span class="profile-role">Treasurer</span>
-                <h3>Irene Wothaya</h3>
-                <p>Bachelor of Purchasing and Supplies Management.</p>
-            </div>
-        </article>
+<article class="profile-card from-right profile-card--irene" :class="{ 'visible': shown }">
+    <div class="profile-photo">
+        <img src="{{ asset('Images/Irene Wothaya.jpeg') }}" alt="Irene Wothaya">
+    </div>
+    <div class="profile-info">
+        <span class="profile-role">Treasurer</span>
+        <h3>Irene Wothaya</h3>
+        <p>Bachelor of Purchasing and Supplies Management.</p>
+    </div>
+</article>
 
         <article class="profile-card from-left profile-card--winnfred" :class="{ 'visible': shown }">
             <div class="profile-photo">
-                <img src="{{ asset('Images/Winnfred Mumo.jpg.jpeg') }}" alt="Winnfred Mumo">
+                <img src="{{ asset('Images/Winnfred Mumo.png') }}" alt="Winnfred Mumo">
             </div>
             <div class="profile-info">
                 <span class="profile-role">General Secretary</span>
@@ -203,7 +202,7 @@
 
         <article class="profile-card from-left" :class="{ 'visible': shown }">
             <div class="profile-photo">
-                <img src="{{ asset('Images/Fiona Moraa.jpg.jpeg') }}" alt="Fiona Moraa">
+                <img src="{{ asset('Images/moraa.jpeg') }}" alt="Fiona Moraa">
             </div>
             <div class="profile-info">
                 <span class="profile-role">Auditor</span>

@@ -695,6 +695,10 @@
     object-fit: cover;
     object-position: center 15%;
 }
+.profile-card--irene .profile-photo img {
+    object-fit: cover;
+    object-position: 50% 15%;
+}
 
 /* ---------- Text ---------- */
 .profile-info { flex: 1; min-width: 0; }
